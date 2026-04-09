@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FURY USA - Comprehensive SEO Strategy Proposal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --highlight: #e94560;
+            --text: #2d3436;
+            --text-light: #636e72;
+            --bg: #ffffff;
+            --bg-soft: #f8f9fa;
+            --border: #e1e8ed;
+            --success: #00b894;
+            --warning: #fdcb6e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        /* Header */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            padding: 100px 40px 120px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 10px,
+                    rgba(255,255,255,.02) 10px,
+                    rgba(255,255,255,.02) 20px
+                );
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo-container {
+            display: inline-block;
+            margin-bottom: 60px;
+        }
+        
+        .logo-container img {
+            height: 70px;
+            width: auto;
+            display: block;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5em;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 25px;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.5em;
+            color: rgba(255,255,255,0.9);
+            font-weight: 300;
+            margin-bottom: 40px;
+            max-width: 800px;
+        }
+        
+        .hero-meta {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            font-size: 1.1em;
+            color: rgba(255,255,255,0.85);
+        }
+        
+        .hero-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .hero-meta-item::before {
+            content: '●';
+            color: var(--highlight);
+            font-size: 0.6em;
+        }
+        
+        /* Section */
+        .section {
+            padding: 100px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .section:last-of-type {
+            border-bottom: none;
+        }
+        
+        .section-header {
+            max-width: 900px;
+            margin-bottom: 60px;
+        }
+        
+        .section-number {
+            font-size: 0.9em;
+            font-weight: 700;
+            color: var(--highlight);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+        
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+        
+        .section-intro {
+            font-size: 1.2em;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .stat-card {
+            background: white;
+            border: 2px solid var(--border);
+            padding: 40px 30px;
+            border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--highlight);
+            transform: scaleY(0);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .stat-card:hover {
+            border-color: var(--highlight);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+        
+        .stat-card:hover::before {
+            transform: scaleY(1);
+        }
+        
+        .stat-number {
+            font-size: 3.5em;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 1em;
+            color: var(--text-light);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .stat-sublabel {
+            font-size: 0.85em;
+            color: var(--text-light);
+            margin-top: 5px;
+            font-weight: 400;
+        }
+        
+        /* Crisis Alert */
+        .crisis-box {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 16px;
+            margin: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .crisis-box::before {
+            content: '⚠';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            font-size: 200px;
+            opacity: 0.1;
+        }
+        
+        .crisis-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        .crisis-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .crisis-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid rgba(255,255,255,0.5);
+        }
+        
+        .crisis-item strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+        
+        /* Process Timeline */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .process-card {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .process-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+        
+        .process-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+        
+        .process-card h4 {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        
+        .process-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .process-card ul {
+            list-style: none;
+        }
+        
+        .process-card li {
+            color: var(--text);
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.6;
+        }
+        
+        .process-card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--highlight);
+            font-weight: 700;
+        }
+        
+        /* Content Table */
+        .content-breakdown {
+            background: var(--bg-soft);
+            border-radius: 16px;
+            padding: 50px;
+            margin: 60px 0;
+        }
+        
+        .content-breakdown h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            color: var(--primary);
+            margin-bottom: 40px;
+        }
+        
+        .content-grid {
+            display: grid;
+            gap: 30px;
+        }
+        
+        .content-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 3fr;
+            gap: 30px;
+            align-items: start;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .content-type {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1em;
+        }
+        
+        .content-quantity {
+            font-weight: 600;
+            color: var(--highlight);
+            font-size: 1.1em;
+        }
+        
+        .content-details {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+        
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .team-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            padding: 40px 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .team-role {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .team-count {
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+        
+        /* Pricing */
+        .pricing-container {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 20px;
+            padding: 80px 60px;
+            text-align: center;
+            margin: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    -45deg,
+                    transparent,
+                    transparent 20px,
+                    rgba(255,255,255,.03) 20px,
+                    rgba(255,255,255,.03) 40px
+                );
+        }
+        
+        .pricing-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .pricing-label {
+            font-size: 1.2em;
+            color: rgba(255,255,255,0.9);
+            font-weight: 500;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        .pricing-amount {
+            font-family: 'Playfair Display', serif;
+            font-size: 5em;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 20px;
+            line-height: 1;
+        }
+        
+        .pricing-period {
+            font-size: 1.4em;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 40px;
+        }
+        
+        .pricing-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+            text-align: left;
+        }
+        
+        .pricing-feature {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            color: white;
+        }
+        
+        .pricing-feature strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: var(--bg-soft);
+            padding: 80px 60px;
+            border-radius: 20px;
+            margin: 60px 0;
+            text-align: center;
+        }
+        
+        .cta-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+        
+        .cta-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .cta-step {
+            text-align: center;
+        }
+        
+        .cta-step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--highlight);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.3em;
+            margin: 0 auto 20px;
+        }
+        
+        .cta-step h4 {
+            font-size: 1.2em;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .cta-step p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--primary);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+            margin-top: 100px;
+        }
+        
+        .footer-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            font-style: italic;
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+        }
+        
+        .footer-attribution {
+            font-size: 1.1em;
+            opacity: 0.8;
+            margin-bottom: 50px;
+        }
+        
+        .footer-brand {
+            font-size: 1.8em;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+        
+        .footer-tagline {
+            font-size: 1.1em;
+            opacity: 0.85;
+            margin-bottom: 30px;
+        }
+        
+        .footer-validity {
+            font-size: 0.9em;
+            opacity: 0.7;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 3.5em; }
+            .section h2 { font-size: 2.5em; }
+            .process-grid { grid-template-columns: 1fr; }
+            .content-row { grid-template-columns: 1fr; gap: 15px; }
+        }
+        
+        @media (max-width: 768px) {
+            .container { padding: 0 20px; }
+            .hero { padding: 60px 20px 80px; }
+            .hero h1 { font-size: 2.5em; }
+            .section { padding: 60px 0; }
+            .section h2 { font-size: 2em; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .pricing-container { padding: 50px 30px; }
+            .pricing-amount { font-size: 3.5em; }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <div class="logo-container">
+                <img src="data:image/jpeg;base64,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7tacFUoqglpuE1Vx85XH7fU+9d8U+cbh9vqPeu+Kt0Xv5XMfKO7yvncbzK4+cbh9vqPeu+KG4V5511R713xVuieVzHyju8puN5lXJNNMcyyvee1ziVQiLwc4uN3G6+gLaIiIqIiIiIi7o62siYI4quZjBya2QgD1LpRfbIj4RuwkHoVCAdVcfONw+3VHvXfFPnG4fbqj3rvirdF6+VzHyju8qm43mVx843D7dUe9d8V0yyyzPMk0jpHnm5xyT6yqUXw+PFijde4kdJKqGgaBF3srq6NgjjrJ2taMBokIAC6EXzDivhG7CR1ZIQDqrj5yuP2+p9674p843D7fUe9d8VbovXyuY9c95VNxvMu2Wsq52eDnqppG5zuveSM+tdSIvJ73RDvPNz0qoAGQRERfCqiIiIu6OsrIWCOKqmY0cmteQFV84V/26o9674q3Re4mY7RYPNusr53Gngrj5xuH26o9674p843D7dUe9d8Vboq+VzHrnvKbjeZVSSSSvL5ZHPceZcclUoi8HOLiXONyV9aIiIqIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiItu2UbSr3sl11bdbWMl7qR+5U0xfusq6Z3CSF3PgRyODuuDXDi0L6w6U1PZNaadturNOVfyq23WnZVUshwHFjhycASGvactc3J3XNI5hfHBetugttxNjvLtjWo65rKC8TGaxySkYirjgOp8nk2UDyRn+cAABMpK1ZtPwp54kfOUsPfoIz+kzUjrbmR0XHMp/gPEHm2b8iju97iHLodwPboexe2tXaps+itNXLVl/qPAW6000lVUyZGdxo+q0EgF7jhrW58pzgBxK+Tm1baVfNrWubjra/HckrH7tPTNdllJTt/m4WdzRzOBvOLnHi4r0X07duXz9fWbHdNVxNBZ3iW+PjcMS1oJ3ackc2xDBcM/zhIIzECvI6bL8K+Z5DzjMttGjDLnazUD7Wp7OIKpjvEBqU35FAd73DOfMXcT2aDt50REW01AUREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREXZTVNTRVMVZR1EsFRA9ssUsTy18b2nLXNcOIIIBBCIhF8iiVFRUVdRLV1c8k08z3SSyyOLnveTkucTxJJOSSutETRERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERF//Z" alt="FURY USA logo">
+            </div>
+            
+            <h1>Your Brand Deserves to Be Found<br>& Chosen Again</h1>
+            <div class="subtitle">
+                Right now, your website is not reflecting the strength of your products. This plan is built to recover lost visibility, rebuild trust, and turn search into sales again.
+            </div>
+            <div class="hero-meta">
+                <div class="hero-meta-item">Prepared by SEO Complete</div>
+                <div class="hero-meta-item">April 2026</div>
+                <div class="hero-meta-item">6-Month Minimum Engagement</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        
+        <!-- Executive Summary -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">01 • CURRENT POSITION</div>
+                <h2>The Current State</h2>
+                <p class="section-intro">
+                    When a store stops showing up, it does not just lose rankings. It loses attention, trust, and daily buying opportunities. FURY USA already has the products. The problem is that search engines and buyers are no longer being given the right signals. This proposal is built to fix the damage, restore momentum, and put the brand back in front of the people who are already searching for what you sell.
+                </p>
+            </div>
+            
+            <div class="crisis-box">
+                <h3>What Is Holding FURY USA Back Right Now</h3>
+                <div class="crisis-list">
+                    <div class="crisis-item">
+                        <strong>98% Ranking Loss</strong>
+                        Search visibility has nearly disappeared
+                    </div>
+                    <div class="crisis-item">
+                        <strong>Minimal Traffic</strong>
+                        The site is barely being discovered through Google
+                    </div>
+                    <div class="crisis-item">
+                        <strong>Content Deletion</strong>
+                        The content layer that once supported rankings is gone
+                    </div>
+                    <div class="crisis-item">
+                        <strong>Technical Errors</strong>
+                        Broken pages are weakening trust and wasting SEO equity
+                    </div>
+                    <div class="crisis-item">
+                        <strong>Zero Activity</strong>
+                        Competitors kept moving while the site stood still
+                    </div>
+                    <div class="crisis-item">
+                        <strong>Authority Gap</strong>
+                        Other brands are building authority faster and wider
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Ranking Keyword</div>
+                    <div class="stat-sublabel">Down from 50 in July 2025</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Monthly Visitors</div>
+                    <div class="stat-sublabel">Organic search traffic</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">26</div>
+                    <div class="stat-label">Domain Authority</div>
+                    <div class="stat-sublabel">Target: 35-40+</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">698</div>
+                    <div class="stat-label">Total Backlinks</div>
+                    <div class="stat-sublabel">From 276 domains</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Strategic Approach -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">02 • HOW WE FIX THIS</div>
+                <h2>A Recovery Plan Built Around Your Reality</h2>
+                <p class="section-intro">
+                    This is not about throwing random SEO tasks at the site. The first goal is recovery. The second is growth. We rebuild the foundation, close the gaps that are costing visibility, create pages and content that match buyer intent, and strengthen the brand until Google has clear reasons to trust FURY USA again.
+                </p>
+            </div>
+            
+            <div class="process-grid">
+                <div class="process-card">
+                    <div class="process-number">01</div>
+                    <h4>Find the searches that bring buyers</h4>
+                    <p>We identify the exact keywords where buyers are looking for products like yours, then build the roadmap around revenue-focused opportunities instead of guesswork.</p>
+                    <ul>
+                        <li>Buyer-intent keyword mapping</li>
+                        <li>Missed opportunities competitors are winning</li>
+                        <li>Commercial vs research intent separation</li>
+                        <li>Quick-win and long-term priority planning</li>
+                    </ul>
+                </div>
+                
+                <div class="process-card">
+                    <div class="process-number">02</div>
+                    <h4>Fix the structure before adding more weight</h4>
+                    <p>If the site structure is weak, even good products and content struggle. We clean the path for search engines and make it easier for users to move toward purchase.</p>
+                    <ul>
+                        <li>Category and product path review</li>
+                        <li>Internal authority flow improvement</li>
+                        <li>Sitemap and crawl path cleanup</li>
+                        <li>Navigation built around buying intent</li>
+                    </ul>
+                </div>
+                
+                <div class="process-card">
+                    <div class="process-number">03</div>
+                    <h4>Bring back content that actually works</h4>
+                    <p>You do not just need more pages. You need useful content that supports product discovery, answers buyer questions, and helps the site earn back relevance in Google.</p>
+                    <ul>
+                        <li>Consistent weekly content publishing</li>
+                        <li>Guides that help buyers compare with confidence</li>
+                        <li>Product and category copy improvement</li>
+                        <li>Visual support for content and CRO</li>
+                    </ul>
+                </div>
+                
+                <div class="process-card">
+                    <div class="process-number">04</div>
+                    <h4>Repair what is hurting trust</h4>
+                    <p>Technical issues quietly drain rankings. We find what is broken, prioritize what matters most, and coordinate the fixes so the site can recover without chaos.</p>
+                    <ul>
+                        <li>404 cleanup and redirect mapping</li>
+                        <li>Schema for products and trust signals</li>
+                        <li>Speed and performance recommendations</li>
+                        <li>Mobile usability improvements</li>
+                    </ul>
+                </div>
+                
+                <div class="process-card">
+                    <div class="process-number">05</div>
+                    <h4>Build authority the market can feel</h4>
+                    <p>Strong rankings rarely come from on-page work alone. We strengthen brand authority with quality placements, relevant mentions, and consistent off-page growth.</p>
+                    <ul>
+                        <li>Relevant authority link building</li>
+                        <li>Placement opportunities on stronger domains</li>
+                        <li>Brand signal and citation growth</li>
+                        <li>Ongoing outreach for visibility</li>
+                    </ul>
+                </div>
+                
+                <div class="process-card">
+                    <div class="process-number">06</div>
+                    <h4>Turn more traffic into orders</h4>
+                    <p>Recovery means more than rankings. Once visitors return, the site has to help them trust the brand, understand the products, and move toward checkout.</p>
+                    <ul>
+                        <li>Priority landing page improvements</li>
+                        <li>Call-to-action refinement</li>
+                        <li>Drop-off and hesitation point review</li>
+                        <li>Conversion-focused testing ideas</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Detailed Scope -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">03 • WHAT YOU WILL GET</div>
+                <h2>Work That Matches the Problem</h2>
+                <p class="section-intro">
+                    This scope is designed around what FURY USA needs now: recovery, consistency, trust rebuilding, and smarter growth. Every deliverable is meant to move the site from being almost invisible to becoming competitive again.
+                </p>
+            </div>
+            
+            <div class="content-breakdown">
+                <h3>Monthly Content and Growth Assets</h3>
+                <div class="content-grid">
+                    <div class="content-row">
+                        <div class="content-type">Blog Posts & Content</div>
+                        <div class="content-quantity">8 posts/month</div>
+                        <div class="content-details">
+                            Comprehensive content strategy including informational articles, buying guides, how-to tutorials, comparison content, and educational resources. Topics are selected from our research sheet based on keyword opportunities, search intent, and buyer journey stages to support both rankings and conversions.
+                        </div>
+                    </div>
+
+
+                    
+                    <div class="content-row">
+                        <div class="content-type">Product Descriptions</div>
+                        <div class="content-quantity">All products</div>
+                        <div class="content-details">
+                            Stronger product copy focused on clarity, trust, and search relevance so important pages stop looking thin and start supporting rankings and conversions together.
+                        </div>
+                    </div>
+                    
+                    <div class="content-row">
+                        <div class="content-type">Graphics & Visuals</div>
+                        <div class="content-quantity">30-40/month</div>
+                        <div class="content-details">
+                            Custom visuals that support articles, improve presentation, and make the content feel complete, trustworthy, and more valuable to visitors.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-breakdown" style="margin-top: 40px;">
+                <h3>Technical SEO & Development Support</h3>
+                <div class="content-grid">
+                    <div class="content-row">
+                        <div class="content-type">Site Development</div>
+                        <div class="content-quantity">Ongoing</div>
+                        <div class="content-details">
+                            Complete development support including page creation, layout building, section development, and technical implementation. We handle all development work needed to support your SEO and CRO initiatives.
+                        </div>
+                    </div>
+                    
+                    <div class="content-row">
+                        <div class="content-type">Error Resolution</div>
+                        <div class="content-quantity">Ongoing</div>
+                        <div class="content-details">
+                            A focused cleanup of broken URLs, redirect issues, and link waste so existing authority is not lost and Google can crawl the site with fewer blockers.
+                        </div>
+                    </div>
+                    
+                    <div class="content-row">
+                        <div class="content-type">Schema Markup</div>
+                        <div class="content-quantity">Sitewide</div>
+                        <div class="content-details">
+                            Schema recommendations built to strengthen product visibility, improve how pages are understood, and support better search presentation where possible.
+                        </div>
+                    </div>
+                    
+                    <div class="content-row">
+                        <div class="content-type">On-Page Optimization</div>
+                        <div class="content-quantity">All pages</div>
+                        <div class="content-details">
+                            Full on-page optimization across important pages so search engines get clearer signals and users get a stronger first impression before they even click.
+                        </div>
+                    </div>
+                    
+                    <div class="content-row">
+                        <div class="content-type">Site Speed & Performance</div>
+                        <div class="content-quantity">Quarterly audits</div>
+                        <div class="content-details">
+                            Performance reviews focused on load speed, mobile experience, and technical friction that may be reducing both rankings and conversion confidence.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-breakdown" style="margin-top: 40px;">
+                <h3>Conversion Improvement Support</h3>
+                <div class="content-grid">
+                    <div class="content-row">
+                        <div class="content-type">Landing Page Optimization</div>
+                        <div class="content-quantity">Priority pages</div>
+                        <div class="content-details">
+                            Priority page reviews to improve trust, messaging clarity, product presentation, and buying flow where it matters most.
+                        </div>
+                    </div>
+                    
+                    <div class="content-row">
+                        <div class="content-type">User Flow Analysis</div>
+                        <div class="content-quantity">Monthly</div>
+                        <div class="content-details">
+                            A monthly look at where visitors hesitate, leave, or lose confidence so improvements are based on behavior, not assumptions.
+                        </div>
+                    </div>
+                    
+                    <div class="content-row">
+                        <div class="content-type">A/B Testing Strategy</div>
+                        <div class="content-quantity">Ongoing</div>
+                        <div class="content-details">
+                            Clear testing ideas for messaging, layout, and call-to-action improvements that can increase the value of every visit you earn.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Team -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">04 • WHO WILL HANDLE IT</div>
+                <h2>A Team Built for Execution</h2>
+                <p class="section-intro">
+                    This will not sit on one person’s desk. Your project will be handled by specialists across strategy, content, design, development, and optimization so the work keeps moving and every part of the campaign gets proper attention.
+                </p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-role">SEO Strategist</div>
+                    <div class="team-count">1 Senior Professional</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-role">SEO Executives</div>
+                    <div class="team-count">2 Specialists</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-role">Content Writer</div>
+                    <div class="team-count">1 Expert Writer</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-role">Copywriter</div>
+                    <div class="team-count">1 Conversion Specialist</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-role">UI/UX Designer</div>
+                    <div class="team-count">1 Design Professional</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-role">Graphic Designer</div>
+                    <div class="team-count">1 Creative Expert</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-role">Developer</div>
+                    <div class="team-count">1 Technical Specialist</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Investment -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">05 • INVESTMENT</div>
+                <h2>An Investment in Recovery and Growth</h2>
+                <p class="section-intro">
+                    This is a full-service monthly engagement built to give FURY USA the consistency it has been missing. Strategy, execution, content, technical coordination, design support, and reporting are all included so the work moves as one system.
+                </p>
+            </div>
+            
+            <div class="pricing-container">
+                <div class="pricing-content">
+                    <div class="pricing-label">Monthly Engagement</div>
+                    <div class="pricing-amount">PKR 200,000</div>
+                    <div class="pricing-period">6-Month Minimum Commitment | Built for complete SEO recovery and growth</div>
+                    
+                    <div class="pricing-features">
+                        <div class="pricing-feature">
+                            <strong>Strategy & Research</strong>
+                            Keyword mapping, competitor review, monthly action planning
+                        </div>
+                        <div class="pricing-feature">
+                            <strong>Content Production</strong>
+                            Content writing, commercial guides, product page improvements
+                        </div>
+                        <div class="pricing-feature">
+                            <strong>Graphics & Design</strong>
+                            Creative support for content, landing pages, and presentation
+                        </div>
+                        <div class="pricing-feature">
+                            <strong>Technical SEO</strong>
+                            Technical reviews, schema planning, issue resolution support
+                        </div>
+                        <div class="pricing-feature">
+                            <strong>Development Support</strong>
+                            Page development, layout creation, section building, technical implementation
+                        </div>
+                        <div class="pricing-feature">
+                            <strong>Link Building</strong>
+                            Authority growth through relevant off-page work
+                        </div>
+                        <div class="pricing-feature">
+                            <strong>CRO Services</strong>
+                            Improvements focused on turning traffic into buyers
+                        </div>
+                        <div class="pricing-feature">
+                            <strong>On-Page SEO</strong>
+                            Metadata, structure, content alignment, internal linking
+                        </div>
+                        <div class="pricing-feature">
+                            <strong>Reporting</strong>
+                            Reporting, direction, performance tracking, next-step planning
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: #fff3cd; padding: 40px; border-radius: 16px; margin-top: 40px; border-left: 4px solid #ffc107;">
+                <h3 style="color: #856404; margin-bottom: 20px; font-size: 1.5em;">Working Terms</h3>
+                <ul style="margin-left: 25px; color: #856404; line-height: 2;">
+                    <li><strong>Minimum Commitment:</strong> 6 months required</li>
+                    <li><strong>Payment Schedule:</strong> Monthly advance on 1st of each month</li>
+                    <li><strong>First Payment:</strong> Due upon contract signing</li>
+                    <li><strong>Notice Period:</strong> 30 days after initial 6-month period</li>
+                    <li><strong>Technical Implementation:</strong> We will provide clear implementation guidance and coordinate with your development team for required fixes</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- Important Notes -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-number">06 • EXPECTATIONS</div>
+                <h2>What Honest SEO Looks Like</h2>
+            </div>
+            
+            <div style="background: #e8f5e9; padding: 40px; border-radius: 16px; border-left: 4px solid #4caf50; margin-bottom: 30px;">
+                <h3 style="color: #2e7d32; margin-bottom: 20px; font-size: 1.5em;">This takes consistency</h3>
+                <p style="color: #1b5e20; line-height: 1.8; font-size: 1.1em;">
+                    SEO is a long-term growth channel, especially for a site that has already lost momentum. We will not sell false promises. The first phase is about fixing damage, rebuilding trust, and putting strong assets back in place. Real recovery comes from steady work done properly, not shortcuts.
+                </p>
+            </div>
+            
+            <div style="background: #fff3cd; padding: 40px; border-radius: 16px; border-left: 4px solid #ffc107; margin-bottom: 30px;">
+                <h3 style="color: #856404; margin-bottom: 20px; font-size: 1.5em;">What we will take ownership of</h3>
+                <ul style="margin-left: 25px; color: #856404; line-height: 2; font-size: 1.05em;">
+                    <li>Consistent publishing and content quality</li>
+                    <li>Technical cleanup and optimization direction</li>
+                    <li>Keyword targeting and page-level optimization</li>
+                    <li>Off-page authority building efforts</li>
+                    <li>User experience and conversion improvements</li>
+                </ul>
+            </div>
+            
+            <div style="background: #ffebee; padding: 40px; border-radius: 16px; border-left: 4px solid #f44336;">
+                <h3 style="color: #c62828; margin-bottom: 20px; font-size: 1.5em;">What no one can promise honestly</h3>
+                <ul style="margin-left: 25px; color: #c62828; line-height: 2; font-size: 1.05em;">
+                    <li>Search engine updates and ranking volatility</li>
+                    <li>How aggressively competitors invest and react</li>
+                    <li>Guaranteed positions or exact traffic numbers</li>
+                    <li>A fixed date for full recovery</li>
+                    <li>Changes in demand, seasonality, or buying behavior</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- Next Steps -->
+        <div class="cta-section">
+            <h3>Ready to Put FURY USA Back in Front of Buyers?</h3>
+            <p style="font-size: 1.2em; color: var(--text-light); max-width: 700px; margin: 0 auto 50px;">
+                The opportunity is still there. People are searching. The real question is whether FURY USA will keep missing those searches or start winning them back with a focused plan.
+            </p>
+            
+            <div class="cta-steps">
+                <div class="cta-step">
+                    <div class="cta-step-number">1</div>
+                    <h4>Review the plan</h4>
+                    <p>Go through the proposal internally and align on goals</p>
+                </div>
+                <div class="cta-step">
+                    <div class="cta-step-number">2</div>
+                    <h4>Discuss details</h4>
+                    <p>Clear up questions, scope, and implementation flow</p>
+                </div>
+                <div class="cta-step">
+                    <div class="cta-step-number">3</div>
+                    <h4>Approve engagement</h4>
+                    <p>Confirm the partnership and secure the first month</p>
+                </div>
+                <div class="cta-step">
+                    <div class="cta-step-number">4</div>
+                    <h4>Start with kickoff</h4>
+                    <p>Meet the team and align on month one priorities</p>
+                </div>
+                <div class="cta-step">
+                    <div class="cta-step-number">5</div>
+                    <h4>Begin recovery</h4>
+                    <p>Execution begins on the agreed first-phase actions</p>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-quote">
+            "Strong SEO is built when the brand, the website, and the search strategy finally start working together."
+        </div>
+        <div class="footer-attribution">— SEO Complete</div>
+        
+        <div class="footer-brand">SEO Complete</div>
+        <div class="footer-tagline">SEO Strategy, Content, Technical Direction, and Growth Support</div>
+        
+        <div class="footer-validity">
+            This proposal is valid for 30 days from the date of issue | April 2026
+        </div>
+    </div>
+    
+</body>
+</html>
